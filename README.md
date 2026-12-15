@@ -2,7 +2,7 @@
 
 > An autonomous market-making agent for thin long-tail Solana tokens. The Gecko **is** the counterparty: it seals the lowest price it would accept before you haggle, and proves it afterwards.
 
-**Track:** AI Agents · **Hackathon:** Long Tail (CoinGecko × Superteam, Solana) · **Live demo:** _TBD_ · **Demo video:** _TBD_
+**Track:** AI Agents · **Hackathon:** Long Tail (CoinGecko × Superteam, Solana) · **Live demo:** https://gecko-otc-desk.onrender.com (free tier: the first visit after idle takes ~30–60 s to wake) · **Demo video:** _TBD_
 
 ## What it does
 Selling $5k of a thin memecoin on a DEX can cost 10-30% in slippage. Gecko OTC Desk is an autonomous market-making agent for long-tail Solana tokens. It quotes from CoinGecko data, refuses what it can't price honestly, and keeps its own mandate and inventory. You haggle with it in plain words, and you both sign one atomic devnet transaction. Its walk-away price is sealed before you start (and written to a devnet Memo when the desk wallet is funded), so afterwards your own browser can check that it never bluffed.
