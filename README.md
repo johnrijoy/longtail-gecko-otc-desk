@@ -26,7 +26,6 @@ Selling $5k of a thin memecoin on a DEX can cost 10-30% in slippage. Gecko OTC D
 ![Deal settled on devnet, transaction checks and Verify](docs/screenshots/02-settled-on-devnet-and-verify.jpg)
 ![Refusals: a concentrated-liquidity pool and an 81% top-10 token](docs/screenshots/03-refusals.jpg)
 ![Typed haggle: "why so low?", "can you do 0.00031?", "meet me in the middle"](docs/screenshots/04-typed-haggle.jpg)
-![Hosted demo (no desk SOL): co-signed and checked, then Verify with all 6 checks](docs/screenshots/05-hosted-demo-verify.jpg)
 
 ## How CoinGecko API is used
 | Feature | Endpoint | Why |
