@@ -96,3 +96,6 @@ details summary { cursor:pointer; margin:.4rem 0; font-weight:600; }
 footer { padding:1rem 1.5rem 1.5rem; color:var(--muted); font-size:.8rem; }
 @media (max-width: 1000px) { main { grid-template-columns: 1fr; } .hero h1 { font-size:1.6rem; } }
 @media (max-width: 480px) { main, .hero, header { padding-left:.8rem; padding-right:.8rem; } .versus { grid-template-columns:1fr; } .vs-mid { display:none; } .sizeRow { flex-wrap:wrap; } .msg { max-width:95%; } }
+/* long addresses and URLs must not widen the grid columns */
+main > * { min-width:0; }
+.checks small, #settleOut p, .envelope small, code { overflow-wrap:anywhere; }
