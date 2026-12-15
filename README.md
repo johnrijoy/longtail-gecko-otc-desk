@@ -22,10 +22,10 @@ Selling $5k of a thin memecoin on a DEX can cost 10-30% in slippage. Gecko OTC D
 > Settlement uses a **devnet stand-in token**. Savings are **hypothetical, at real mainnet prices**. Built from scratch from Dec 1, 2026.
 
 ## Screenshots
-![Quote and haggle, with Show the API on](docs/screenshots/01-quote-and-haggle.jpg)
-![Deal settled on devnet, transaction checks and Verify](docs/screenshots/02-settled-on-devnet-and-verify.jpg)
-![Refusals: a concentrated-liquidity pool and an 81% top-10 token](docs/screenshots/03-refusals.jpg)
-![Typed haggle: "why so low?", "can you do 0.00031?", "meet me in the middle"](docs/screenshots/04-typed-haggle.jpg)
+![Quote: dump on the DEX vs the Gecko's firm price, the wax-sealed walk-away price, and the haggle chat](docs/screenshots/01-quote-and-haggle.jpg)
+![Deal ticket, settlement checks, and Verify: the seal opens and shows the floor, "no bluff"](docs/screenshots/02-deal-ticket-and-seal-opened.jpg)
+![Refusal: a concentrated-liquidity pool gets "won't quote"](docs/screenshots/03-refusal.jpg)
+![Mobile (375 px)](docs/screenshots/04-mobile.jpg)
 
 ## How CoinGecko API is used
 | Feature | Endpoint | Why |
@@ -44,7 +44,7 @@ Devnet only.
 - **Seal:** `sha256(salt | walk-away | dataHash | mint | session)` is computed before the haggle starts and written to a devnet Memo by the desk wallet (when funded).
 - **Settlement: one atomic transaction** built with `@solana/web3.js` and `@solana/spl-token`: the devnet stand-in token goes user → desk, test-USDC goes desk → user, plus a `GOD1-DEAL:<session>` Memo. Two signers; the desk partially signs and pays the fee, then your wallet signs. Both transfers succeed or neither does. No custom program.
 - **Before sending,** the server checks the co-signed transaction is byte-for-byte the one it built, that both ed25519 signatures are valid, and that both legs carry the agreed amounts.
-- The wallet is needed only at "Sign the deal". Without Phantom, a clearly labelled throwaway wallet is made in the browser tab.
+- The wallet is needed only at "Sign the ticket". Without Phantom, a clearly labelled throwaway wallet is made in the browser tab.
 - **Live on devnet** (desk [`EzurT1…m14f`](https://explorer.solana.com/address/EzurT1xdunRRyW9f6f9H264GBLuYwXcNsueCcsZDm14f?cluster=devnet), stand-in Chadmas mint [`GEW1…FzQ`](https://explorer.solana.com/address/GEW1pTZgSZt4eT5FU6g7G9Yq7MG1FTAAWtDjpjHgQzFJ?cluster=devnet), test-USDC mint [`734A…CA`](https://explorer.solana.com/address/734AG617KtLjBVpUB9KBN2hDf8WPZWk2yoFZiRWMPzCA?cluster=devnet)):
   - Deal 1, Dec 12, Chadmas $5k at 0.000329 (4,135 test-USDC): [seal Memo](https://explorer.solana.com/tx/5qXca3jRjX5jt41eVYVxKJuaTkjETr8i6zLV1Sp6Hjab7pznuGr4eVScEKJ4jXXesB6PaSHQsU9H4Pt4avQL1wmk?cluster=devnet) · [deposit](https://explorer.solana.com/tx/5bc3P4pWfkZcQf2N1Nc26er2y2AioxqJu8nfpoxj71ED8GwLzaUc9wtgRUTM6Beb4T8XjHWNVJgpM9BCL6CdfUiW?cluster=devnet) · [atomic deal](https://explorer.solana.com/tx/4EeNTy8DNoznaUoH6JWbp7A9NGbctLz17S69Xnyv47myEqHXVh1qWXmHbAWoWXAfj9LVrSfAFHk2CTmvDbHLh2qR?cluster=devnet)
   - Deal 2, Dec 12, Chadmas $5k at 0.000297 (4,302 test-USDC, $357 better than the DEX): [seal Memo](https://explorer.solana.com/tx/44c3erAgtQJVs3VEjSTAnZ7Yzo9yYDpZJKCFtLsowTfU8nstiBkt1Df37SrNVn5yJxPnFA5KGFf9K7hbmt3Z6FdZ?cluster=devnet) · [deposit](https://explorer.solana.com/tx/3i7sxz7Ez3YpRz9YxzkVfVAawzB2jbDzPzUigBcLgAiE9ssU6358ZN1oDDn4oYqrnQqGvME5M1hmsewy6gGnakLP?cluster=devnet) · [atomic deal](https://explorer.solana.com/tx/2MsdbmbZrdghf5myXQBQWuPPt7nBUQSZj1oRtv4LSpMr1EiJTGoWNVH3aqcaNVW58xDc5UJMA7XYamDYonwGKNQQ?cluster=devnet)

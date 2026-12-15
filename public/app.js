@@ -23,7 +23,8 @@ $('showApi').addEventListener('change', (e) => document.body.classList.toggle('s
 function say(who, text) {
   const p = document.createElement('p');
   p.className = `msg ${who}`;
-  p.textContent = (who === 'gecko' ? '🦎 ' : who === 'you' ? 'You: ' : '') + text;
+  if (who === 'gecko') { p.innerHTML = '<span class="av">🦎</span><span></span>'; p.lastChild.textContent = text; }
+  else p.textContent = text;
   $('chat').append(p); $('chat').scrollTop = $('chat').scrollHeight;
 }
 
@@ -60,21 +61,27 @@ async function renderMandate() {
 
 function setBanner(text) { $('banner').hidden = !text; $('banner').textContent = text || ''; }
 
+function envelope(v) {
+  const memo = v.memo.status === 'sent' ? `<a href="${esc(v.memo.url)}" target="_blank" rel="noopener">on devnet ↗</a>` : `<span>not on-chain: ${esc(v.memo.reason)}</span>`;
+  return `<div id="envelope" class="envelope"><span class="wax">🦎</span><b>Walk-away price: sealed</b>
+    <small>${esc(time(v.sealedAt))} · <code>${esc(v.seal.slice(0, 16))}…</code> · Memo ${memo}</small></div>`;
+}
+
 function renderQuote(v) {
   const l = v.quote.lines;
-  const chip = `<a class="chip" href="${esc(v.poolUrl)}" target="_blank" rel="noopener">devnet stand-in for ${esc(v.symbol)} ↗ real pool (${esc(v.dexId)})</a>`;
-  const line = (x, src, extra = '') => `<div class="qline ${x === l.desk ? 'desk' : ''}"><div><b>${esc(x.label)}</b><span class="amt">${usd(x.totalUsd)}</span></div>
-      <small>${esc(x.note)}${extra}</small><div class="api">${esc(src)}</div></div>`;
+  const chip = `<a class="chip" href="${esc(v.poolUrl)}" target="_blank" rel="noopener">${esc(v.symbol)} · real ${esc(v.dexId)} pool ↗ · devnet stand-in</a>`;
   const split = `<div class="qline"><div><b>${esc(l.split24h.label)}</b><span class="amt">${usd(l.split24h.lowUsd)}–${usd(l.split24h.highUsd)}</span></div>
       <small>about ${usd(l.split24h.totalUsd)} if the price holds · ${esc(l.split24h.note)}</small><div class="api">${esc(v.sources.split24h)}</div></div>`;
   $('quote').innerHTML = chip
-    + `<div class="headline">The Gecko pays <b>${usd(l.desk.totalUsd)}</b> now, firm: <b>${usd(l.desk.totalUsd - l.dex.totalUsd)} more</b> than selling on the DEX.</div>`
-    + line(l.dex, v.sources.dex, ` · ${px(l.dex.priceUsd)}/token`)
-    + split
-    + line(l.desk, v.sources.desk, ` · ${px(l.desk.priceUsd)}/token`)
-    + `<p class="honesty">Hypothetical, at real mainnet prices (CoinGecko, ${esc(time(v.dataAsOf))}). You sell ${Math.round(v.quote.tokens).toLocaleString('en-US')} ${esc(v.symbol)}.</p>`
-    + `<div class="seal">🔒 Walk-away price sealed ${esc(time(v.sealedAt))}: <code>${esc(v.seal.slice(0, 20))}…</code><br>`
-    + (v.memo.status === 'sent' ? `Memo on devnet: <a href="${esc(v.memo.url)}" target="_blank" rel="noopener">explorer ↗</a>` : `<span class="muted">Not written on-chain: ${esc(v.memo.reason)}</span>`) + `</div>`;
+    + `<div class="versus">
+        <div class="vs-box dex"><div class="lbl">Dump on the DEX</div><div class="big">${usd(l.dex.totalUsd)}</div><small>${esc(l.dex.note)}</small><div class="api">${esc(v.sources.dex)}</div></div>
+        <div class="vs-mid">vs</div>
+        <div class="vs-box gecko"><div class="lbl">Gecko pays, firm</div><div class="big">${usd(l.desk.totalUsd)}</div><small>${px(l.desk.priceUsd)}/token · ${esc(l.desk.note)}</small><div class="api">${esc(v.sources.desk)}</div></div>
+      </div>
+      <div class="gain">+${usd(l.desk.totalUsd - l.dex.totalUsd)} vs the DEX</div>`
+    + envelope(v)
+    + `<details class="fine"><summary>Third option: split it yourself</summary>${split}</details>`
+    + `<p class="honesty small">Hypothetical, at real mainnet prices (CoinGecko, ${esc(time(v.dataAsOf))}). You sell ${Math.round(v.quote.tokens).toLocaleString('en-US')} ${esc(v.symbol)}.</p>`;
 }
 
 function startTimer(expiresAt) {
@@ -86,7 +93,8 @@ function startTimer(expiresAt) {
   }, 500);
 }
 
-function haggleButtons(on) { $('accept').disabled = !on; $('walk').disabled = !on; $('ask').disabled = !on; }
+function haggleButtons(on) { $('accept').disabled = !on; $('walk').disabled = !on; $('ask').disabled = !on; document.querySelectorAll('.chip-btn').forEach((b) => { b.disabled = !on; }); }
+document.querySelectorAll('.chip-btn').forEach((b) => b.addEventListener('click', () => { $('ask').value = b.dataset.say; $('askForm').requestSubmit(); }));
 
 async function loadUniverse() {
   $('getQuote').disabled = true; $('getQuote').textContent = 'Loading tokens…';
@@ -107,7 +115,7 @@ $('getQuote').addEventListener('click', async () => {
     setBanner(res.cachedFrom ? `Replaying cached CoinGecko data from ${new Date(res.cachedFrom).toLocaleString()} (no API key on this server).` : '');
     if (res.refused) {
       S = null; haggleButtons(false); $('verify').disabled = true;
-      $('quote').innerHTML = `<div class="refusal"><b>Refused</b><p>${esc(res.refusal.reason)}</p><a href="${esc(res.poolUrl)}" target="_blank" rel="noopener">${esc(res.symbol)} pool (${esc(res.dexId)}) ↗</a>
+      $('quote').innerHTML = `<div class="refusal"><div class="stamp">WON'T QUOTE</div><p>${esc(res.refusal.reason)}</p><a href="${esc(res.poolUrl)}" target="_blank" rel="noopener">${esc(res.symbol)} pool (${esc(res.dexId)}) ↗</a>
         <div class="api">${esc(JSON.stringify(res.refusal.data))}</div></div>`;
       return say('gecko', res.message);
     }
@@ -147,9 +155,10 @@ $('walk').addEventListener('click', async () => {
 function showDeal(res) {
   haggleButtons(false); clearInterval(timerId); $('timer').textContent = 'deal agreed: sign within 60s';
   const tokens = res.quote.tokens, price = res.decision.price, total = price * tokens, dex = res.quote.lines.dex.totalUsd;
-  $('dealCard').innerHTML = `<div class="dealcard"><div><b>${Math.round(tokens).toLocaleString('en-US')} ${esc(res.symbol)}</b> → <b>${usd(total)}</b> test-USDC at ${px(price)}</div>
-    <div>You save <b>${usd(total - dex)}</b> vs selling on the DEX now (${usd(dex)}).</div>
-    <small class="honesty">Hypothetical, at real mainnet prices (CoinGecko, ${esc(time(res.dataAsOf))}). Settles a devnet stand-in for ${esc(res.symbol)} against test-USDC.</small></div>`;
+  $('dealCard').innerHTML = `<div class="ticket"><div class="t-head">Deal ticket · Gecko OTC Desk · devnet</div>
+    <div class="t-main">${Math.round(tokens).toLocaleString('en-US')} ${esc(res.symbol)} → ${usd(total)} test-USDC</div>
+    <div>at ${px(price)} · <span class="t-save">+${usd(total - dex)} vs the DEX (${usd(dex)})</span></div>
+    <small>Hypothetical, at real mainnet prices (CoinGecko, ${esc(time(res.dataAsOf))}). Settles a devnet stand-in for ${esc(res.symbol)} against test-USDC.</small></div>`;
   $('deal').hidden = false; $('verify').disabled = false;
   $('signPhantom').disabled = !window.phantom?.solana; $('signDemo').disabled = false;
   if (!window.phantom?.solana) $('signPhantom').title = 'Phantom not detected';
@@ -183,9 +192,10 @@ async function settle(getWallet) {
     const signed = await w.sign(tx);
     const out = await api('/api/settle/submit', { sessionId: S.sessionId, tx: bytesToB64(signed.serialize({ requireAllSignatures: true })) });
     renderTrace(out.trace); renderMandate();
-    $('settleOut').innerHTML = `<p><b>${esc(out.status)}</b> ${out.url ? `<a href="${esc(out.url)}" target="_blank" rel="noopener">explorer ↗</a>` : ''}</p>
-      <ul class="checks">${out.checks.map((c) => `<li class="${c.ok ? 'ok' : 'bad'}">${c.ok ? '✓' : '✗'} ${esc(c.name)} <small>${esc(c.detail)}</small></li>`).join('')}</ul>
-      ${prep.notes.map((n) => `<p class="muted">${esc(n)}</p>`).join('')}
+    const okN = out.checks.filter((c) => c.ok).length;
+    $('settleOut').innerHTML = `<p class="status">${okN === out.checks.length ? '✓' : '✗'} ${esc(out.status)} ${out.url ? `<a href="${esc(out.url)}" target="_blank" rel="noopener">explorer ↗</a>` : ''} <small class="muted">· ${okN}/${out.checks.length} checks</small></p>
+      <details class="fine" id="settleChecks"><summary>What the desk checked before sending</summary><ul class="checks">${out.checks.map((c) => `<li class="${c.ok ? 'ok' : 'bad'}">${c.ok ? '✓' : '✗'} ${esc(c.name)} <small>${esc(c.detail)}</small></li>`).join('')}</ul>
+      ${prep.notes.map((n) => `<p class="muted">${esc(n)}</p>`).join('')}</details>
       ${out.offline ? `<p class="muted">This server's desk holds no devnet SOL, so it stops after checking both signatures. The same transaction, sent for real: ${DEVNET_DEALS.map(([t, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join(' · ')}</p>` : ''}`;
     say('gecko', out.sig ? 'Settled on devnet. Now press Verify.' : 'Both signatures check out and both legs match the deal. This desk holds no devnet SOL, so I stop here: the links show the same transaction sent for real. Press Verify.');
   } catch (e) { $('settleOut').innerHTML = `<p class="bad">${esc(e.message)}</p>`; $('signDemo').disabled = false; $('signPhantom').disabled = !window.phantom?.solana; }
@@ -234,9 +244,12 @@ $('verify').addEventListener('click', async () => {
     const allOk = checks.every((c) => c[1]);
     const deal = sinceSeal.filter((o) => o.action === 'accept').pop();
     const dexTotal = S.quote.lines.dex.totalUsd, toks = S.quote.tokens;
-    const banner = allOk ? `<div class="headline ok">${deal ? `You got <b>${usd(deal.price * toks)}</b>, <b>${usd(deal.price * toks - dexTotal)} more</b> than the DEX · ` : ''}floor proven ✓</div>` : '';
-    $('verifyOut').innerHTML = `${banner}<p>Walk-away floor was <b>${px(floor)}</b>, sealed at ${esc(time(r.sealedAt))}.</p>
-      <ul class="checks">${checks.map(([n, ok, d]) => `<li class="${ok ? 'ok' : 'bad'}">${ok ? '✓' : '✗'} ${esc(n)} <small>${esc(d)}</small></li>`).join('')}</ul>${memo}
+    const banner = `<div class="verdict ${allOk ? '' : 'fail'}"><span class="stamp">${allOk ? 'NO BLUFF' : 'CHECK FAILED'}</span>
+      <div>${allOk ? `${deal ? `You got <b>${usd(deal.price * toks)}</b>, <b>${usd(deal.price * toks - dexTotal)} more</b> than the DEX. ` : ''}Floor proven ✓` : 'A check failed: see below.'}</div></div>`;
+    const env = $('envelope');
+    if (env) { env.classList.add('open'); env.querySelector('b').innerHTML = `Walk-away price was <span class="floor">${esc(px(floor))}</span>`; }
+    $('verifyOut').innerHTML = `${banner}<p>Walk-away price <b>${px(floor)}</b>, sealed ${esc(time(r.sealedAt))} · ${checks.filter((c) => c[1]).length}/${checks.length} checks re-run in your browser.</p>
+      <details class="fine" id="verifyChecks" ${allOk ? '' : 'open'}><summary>The ${checks.length} checks</summary><ul class="checks">${checks.map(([n, ok, d]) => `<li class="${ok ? 'ok' : 'bad'}">${ok ? '✓' : '✗'} ${esc(n)} <small>${esc(d)}</small></li>`).join('')}</ul></details>${memo}
       <details class="api"><summary>Revealed data</summary><pre>${esc(JSON.stringify({ salt: r.salt, floorText: r.floorText, sealed: sd }, null, 1)).slice(0, 4000)}</pre></details>`;
     say('gecko', checks.every((c) => c[1]) ? `Floor was ${px(floor)}. Checked in your browser: no bluff.` : 'A check failed. Look at the Verify panel.');
   } catch (e) { say('gecko', e.message); }
