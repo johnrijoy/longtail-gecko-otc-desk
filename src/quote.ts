@@ -3,7 +3,7 @@
 
 /**
  * Constant-product DEX ids we can price honestly, with their default swap fee.
- * Checked 2026-12-11 (docs/DECISIONS.md): the x*y=k impact on CoinGecko reserves matched Jupiter within 0.5pp
+ * Checked 2026-12-11 (docs/DECISIONS.md): the x*y=k impact on CoinGecko reserves matched Jupiter within 0.5pp; re-run 2026-12-15 (docs/jupiter-check.json): 9 of 10 within 3pp
  * on 5 real pools (3 PumpSwap, 2 Raydium). Fee levels are defaults; PumpSwap and DAMM v2 fees can vary per pool.
  */
 export const CP_DEXES: Record<string, { fee: number; label: string }> = {

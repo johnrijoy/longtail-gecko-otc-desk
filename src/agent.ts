@@ -116,7 +116,7 @@ function lineSources(meta: Meta) {
   const ep = (part: string) => meta.calls.find((c) => c.endpoint.includes(part))?.endpoint ?? '';
   const poolEp = meta.calls.find((c) => /\/pools\/[^/]+$/.test(c.endpoint))?.endpoint ?? '';
   return {
-    dex: `${poolEp} → reserve_in_usd, base_token_price_usd; x·y=k impact at your size (checked against Jupiter within 0.5pp)`,
+    dex: `${poolEp} → reserve_in_usd, base_token_price_usd; x·y=k impact at your size (checked against Jupiter: 9 of 10 within 3pp, docs/jupiter-check.json)`,
     split24h: `${ep('/ohlcv/')} → 48 hourly closes; 24h volatility band`,
     desk: `rules in src/quote.ts, using pool (fee, locked liquidity) + ${ep('/info')} (top-10 share, authorities)${ep('/liquidity_events') ? ' + ' + ep('/liquidity_events') : ''}`,
   };
