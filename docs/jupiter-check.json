@@ -1,0 +1,117 @@
+{
+  "ranAt": "2026-12-15T16:56:56.361Z",
+  "barPp": 3,
+  "maxGapPp": 3.55,
+  "rows": [
+    {
+      "symbol": "Chadmas",
+      "dex": "pumpswap",
+      "reserveUsd": 30075,
+      "sizeUsd": 1000,
+      "oursPct": 6.24,
+      "jupiterPct": 5.71,
+      "jupiterRoute": "Pump.fun Amm",
+      "gapPp": 0.52,
+      "withinBar": true
+    },
+    {
+      "symbol": "Chadmas",
+      "dex": "pumpswap",
+      "reserveUsd": 30075,
+      "sizeUsd": 5000,
+      "oursPct": 24.95,
+      "jupiterPct": 24.19,
+      "jupiterRoute": "Pump.fun Amm",
+      "gapPp": 0.76,
+      "withinBar": true
+    },
+    {
+      "symbol": "FUNNY",
+      "dex": "pumpswap",
+      "reserveUsd": 5609,
+      "sizeUsd": 1000,
+      "oursPct": 26.28,
+      "jupiterPct": 23.91,
+      "jupiterRoute": "Pump.fun Amm",
+      "gapPp": 2.37,
+      "withinBar": true
+    },
+    {
+      "symbol": "FUNNY",
+      "dex": "pumpswap",
+      "reserveUsd": 5609,
+      "sizeUsd": 5000,
+      "oursPct": 64.07,
+      "jupiterPct": 60.52,
+      "jupiterRoute": "Pump.fun Amm",
+      "gapPp": 3.55,
+      "withinBar": false
+    },
+    {
+      "symbol": "ABR",
+      "dex": "pumpswap",
+      "reserveUsd": 96770,
+      "sizeUsd": 1000,
+      "oursPct": 2.02,
+      "jupiterPct": 3.15,
+      "jupiterRoute": "Pump.fun Amm",
+      "gapPp": 1.13,
+      "withinBar": true
+    },
+    {
+      "symbol": "ABR",
+      "dex": "pumpswap",
+      "reserveUsd": 96770,
+      "sizeUsd": 5000,
+      "oursPct": 9.37,
+      "jupiterPct": 10.35,
+      "jupiterRoute": "Pump.fun Amm",
+      "gapPp": 0.98,
+      "withinBar": true
+    },
+    {
+      "symbol": "Luigi",
+      "dex": "raydium",
+      "reserveUsd": 99903,
+      "sizeUsd": 1000,
+      "oursPct": 1.96,
+      "jupiterPct": 2.63,
+      "jupiterRoute": "Raydium",
+      "gapPp": 0.67,
+      "withinBar": true
+    },
+    {
+      "symbol": "Luigi",
+      "dex": "raydium",
+      "reserveUsd": 99903,
+      "sizeUsd": 5000,
+      "oursPct": 9.1,
+      "jupiterPct": 9.74,
+      "jupiterRoute": "Raydium",
+      "gapPp": 0.64,
+      "withinBar": true
+    },
+    {
+      "symbol": "P4C",
+      "dex": "raydium",
+      "reserveUsd": 23057,
+      "sizeUsd": 1000,
+      "oursPct": 7.98,
+      "jupiterPct": 8.04,
+      "jupiterRoute": "Raydium CP",
+      "gapPp": 0.06,
+      "withinBar": true
+    },
+    {
+      "symbol": "P4C",
+      "dex": "raydium",
+      "reserveUsd": 23057,
+      "sizeUsd": 5000,
+      "oursPct": 30.25,
+      "jupiterPct": 30.4,
+      "jupiterRoute": "Raydium CP",
+      "gapPp": 0.15,
+      "withinBar": true
+    }
+  ]
+}

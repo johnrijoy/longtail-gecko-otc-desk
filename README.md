@@ -38,7 +38,7 @@ Selling $5k of a thin memecoin on a DEX can cost 10-30% in slippage. Gecko OTC D
 | Holder concentration, authorities | `/onchain/networks/solana/tokens/{mint}/info` | Top-10 share (premium, refusal) and mint/freeze authority (refusal) |
 | Liquidity removals | `/onchain/networks/solana/pools/{pool}/liquidity_events` | Refusals (PumpSwap and Meteora DAMM v2) |
 
-The key is used server-side only (header `x-cg-pro-api-key`). Toggle **Show the API** to see the endpoint, time and cache state behind every number. The constant-product exit cost was checked against Jupiter quotes on 5 real pools: within 0.5 percentage points at $1k and $5k.
+The key is used server-side only (header `x-cg-pro-api-key`). Toggle **Show the API** to see the endpoint, time and cache state behind every number. The constant-product exit cost is checked against Jupiter's direct-route price impact on 5 real pools at $1k and $5k (`npm run check:jupiter`, output in [docs/jupiter-check.json](docs/jupiter-check.json)). On Dec 15, 9 of 10 checks were within 3 percentage points (most within 1.2pp). The outlier is a $5k sale into FUNNY's $5.6k pool: we said 64.1% and Jupiter said 60.5%. There our maths is the more cautious one, overstating the cost.
 
 ## How Solana is used
 Devnet only.
@@ -53,6 +53,8 @@ Devnet only.
 
 ## Setup
 ```bash
+git clone https://github.com/johnrijoy/longtail-gecko-otc-desk.git
+cd longtail-gecko-otc-desk
 npm install
 cp .env.example .env     # optional: add your CoinGecko API key
 npm run desk:keygen      # optional: git-ignored devnet keypair; fund it at faucet.solana.com

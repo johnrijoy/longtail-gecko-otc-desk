@@ -57,7 +57,7 @@
 
 ## Next cycle (from the judge review on 2026-12-13: 42/70, verdict "fix")
 - [x] `.env.example` trap: a `your_…` placeholder key now counts as missing (tested)
-- [ ] First commit, secret scan, push public (**waiting for the user's approval**). ~0.5h
+- [x] First commit, secret scan, push public (github.com/johnrijoy/longtail-gecko-otc-desk, Dec 15)
 - [x] Make the haggle react to the ask: the step depends on the ask; concession fractions come from the seal salt, are covered by the seal and checked by Verify (today floor = 2·counter1 − opening leaks it); accept free-text asks; reword "AI market maker" to "autonomous market-making agent: rules set every number". ~1.5h
 - [x] Fix the "Split it yourself over 24h" line (today spot × tokens with no impact, so it shows $5,000 above the desk's price): 24 slices with x·y=k impact and fee, downside shown; add a "You save $X · floor proven ✓" banner. ~1h
 - [x] Hosted-demo prep: `SEAL_MEMO=0`, no desk key on the host, `render.yaml`, `tsx` in dependencies, clean settlement message
@@ -65,7 +65,7 @@
 - [x] Refusal screenshot (`03-refusals.jpg`), plus `04-typed-haggle.jpg` and `05-hosted-demo-verify.jpg`
 - [x] Video script: `video/gecko-otc-desk-script.md` in the workspace root
 - [ ] Record the ≤ 3-minute video (needs the user). ~2h
-- [ ] Commit the Jupiter cross-check script and output (the README claims it). ~0.5h
+- [x] Commit the Jupiter cross-check script and output (`npm run check:jupiter`, docs/jupiter-check.json)
 - [ ] Test the Phantom path. ~0.5h
 - Latest safe dates: code freeze and deploy Dec 14 18:00 UTC; video Dec 14 23:59 UTC; submit Dec 15 12:00 UTC.
 

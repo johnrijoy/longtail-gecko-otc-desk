@@ -103,3 +103,8 @@ The budget is strict $0. No paid key will be added.
 - **Why:** the desk key stays on the builder's machine, visitors never spend devnet SOL, and judges still see the real transaction mechanics.
 - **Alternative:** a funded desk key as a host secret, so every visitor's deal really settles. Rejected for now: it puts a key on a third-party host, and each visit costs SOL.
 
+
+## 2026-12-15: Jupiter cross-check re-run and committed
+- `scripts/jupiter-check.ts` (`npm run check:jupiter`) writes `docs/jupiter-check.json`.
+- Re-run on the 5 demo pools at $1k and $5k: 9 of 10 checks within the 3pp bar (max 1.13pp on the four deeper pools). The exception is FUNNY at $5k (3.55pp), where the sale is nearly the whole pool and our x·y=k number is the higher, more cautious one.
+- Decision unchanged: line 1 stays on CoinGecko reserves. The README now states the measured result instead of the Dec 11 "within 0.5pp".
