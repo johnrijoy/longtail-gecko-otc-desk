@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gecko OTC Desk</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>🦎 Gecko OTC Desk</h1>
+    <p class="tag">An autonomous market-making agent: it is the buyer for your thin long-tail token, seals its limit before you haggle, and proves it afterwards.</p>
+    <span class="badge">devnet</span>
+    <label class="toggle"><input type="checkbox" id="showApi" /> Show the API</label>
+  </header>
+  <div id="banner" class="banner" hidden></div>
+
+  <main>
+    <section id="quotePanel">
+      <h2>1 · Quote</h2>
+      <label>Token <select id="universe"><option value="">Loading today's universe…</option></select></label>
+      <label>…or any Solana mint <input id="mint" placeholder="Token mint address" autocomplete="off" /></label>
+      <label>You sell (USD) <input id="size" type="number" value="5000" min="100" max="100000" step="100" /></label>
+      <button id="getQuote">Get a quote</button>
+      <div id="quote"></div>
+      <p class="attrib">Data by <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">CoinGecko</a></p>
+    </section>
+
+    <section id="chatPanel">
+      <h2>2 · Haggle <small id="timer"></small></h2>
+      <div id="chat" aria-live="polite"><p class="msg sys">Pick a token and get a quote. No wallet needed to haggle.</p></div>
+      <form id="askForm">
+        <input id="ask" placeholder='A price, or "can you do 0.00031?", "3% more", "why so low?"' autocomplete="off" />
+        <button>Send</button>
+      </form>
+      <div class="row">
+        <button id="accept" class="ghost" disabled>Take your offer</button>
+        <button id="walk" class="ghost" disabled>Walk away</button>
+      </div>
+      <div id="deal" hidden>
+        <h3>3 · Sign the deal</h3>
+        <div id="dealCard"></div>
+        <div class="row">
+          <button id="signPhantom" disabled>Sign with Phantom (devnet)</button>
+          <button id="signDemo" disabled>Sign with demo wallet</button>
+        </div>
+        <p class="honesty">The demo wallet is a throwaway key made in this browser tab, for judges without Phantom. Wallet is only needed here.</p>
+        <div id="settleOut"></div>
+      </div>
+      <div id="verifyBox">
+        <button id="verify" disabled>Verify the Gecko didn't bluff</button>
+        <div id="verifyOut"></div>
+      </div>
+    </section>
+
+    <aside id="sidePanel">
+      <details open><summary>Mandate &amp; inventory</summary><div id="mandate"></div></details>
+      <details open><summary>Decision trace <small>(rules set every number · templates word the replies · no LLM)</small></summary><div id="trace"></div></details>
+    </aside>
+  </main>
+
+  <footer>Data by <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">CoinGecko</a> · Solana devnet only · savings are hypothetical, at real mainnet prices · <span id="deskInfo"></span></footer>
+  <script src="/vendor/web3.js"></script>
+  <script src="app.js" type="module"></script>
+</body>
+</html>

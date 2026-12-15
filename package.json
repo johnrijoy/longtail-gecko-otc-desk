@@ -1,0 +1,32 @@
+{
+  "name": "gecko-otc-desk",
+  "version": "0.1.0",
+  "private": true,
+  "description": "An autonomous market-making agent for thin long-tail Solana tokens: it seals its limit before you haggle, settles atomically on devnet, and proves it afterwards. CoinGecko data.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "start": "tsx src/server.ts",
+    "test": "node --import tsx --test test/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "desk:keygen": "tsx scripts/desk-keygen.ts",
+    "cache:demo": "tsx scripts/warm-cache.ts"
+  },
+  "dependencies": {
+    "@solana/spl-token": "^0.4.15",
+    "@solana/web3.js": "^1.99.0",
+    "dotenv": "^18.0.10",
+    "esbuild": "^0.28.2",
+    "express": "^5.3.0",
+    "tsx": "^4.23.15"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.11",
+    "typescript": "^5.9.3"
+  }
+}

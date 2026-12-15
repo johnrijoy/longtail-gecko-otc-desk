@@ -1,0 +1,26 @@
+# One-click hosted demo on Render's free tier (Blueprint). Replay mode: no CoinGecko key, no desk key.
+# - No COINGECKO_API_KEY: the app replays the cached CoinGecko responses in cache/.
+# - No desk keypair on the host: the desk is a throwaway in-memory key with no SOL, so settlement is
+#   co-signed and checked but not sent, and the page links the real devnet deals instead.
+# - SEAL_MEMO=0: quotes never write a devnet Memo, so visitors never spend anything.
+services:
+  - type: web
+    name: gecko-otc-desk
+    runtime: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: REPLAY_ONLY
+        value: "1"
+      - key: SEAL_MEMO
+        value: "0"
+      - key: SOLANA_CLUSTER
+        value: devnet
+      - key: SOLANA_RPC_URL
+        value: https://api.devnet.solana.com
+      - key: DESK_KEYPAIR_PATH
+        value: /nonexistent/no-desk-key-on-the-host.json

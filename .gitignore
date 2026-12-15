@@ -1,0 +1,34 @@
+# secrets
+.env
+.env.*
+!.env.example
+*.pem
+*keypair*.json
+id.json
+
+# deps / builds
+node_modules/
+.next/
+dist/
+build/
+out/
+target/
+.anchor/
+test-ledger/
+__pycache__/
+.venv/
+
+# misc
+.DS_Store
+Thumbs.db
+*.log
+.vercel/
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# local tooling
+.claude/
+
+# local devnet state (public mint addresses)
+.desk-state.json
