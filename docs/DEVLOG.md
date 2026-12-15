@@ -2,6 +2,16 @@
 
 Add a new entry at the top after every work session.
 
+## 2026-12-15: public repo, cache refresh, Jupiter cross-check
+- **Done:**
+  - Public at https://github.com/johnrijoy/longtail-gecko-otc-desk (first commit e0c1c7d; the secret scan was clean before every push).
+  - `npm run cache:demo -- --prune` re-run (37 responses, none pruned).
+  - `scripts/jupiter-check.ts` (`npm run check:jupiter`) and `docs/jupiter-check.json`: 9 of 10 checks were within 3pp of Jupiter's direct route. The FUNNY $5k outlier is 3.55pp, and there our number is the cautious one. The README now states the measured result.
+  - README: clone steps with the new URL, and 4 screenshots (the brief asks for 2–4).
+  - Clean-clone test in replay mode (the Render settings): 25/25 tests pass; health, quote, typed haggle, reveal, the offline settlement build and the CLMM refusal all work.
+- **Blocked on the user:** the Render deploy (they log in) and recording the video (about 19:45 UTC).
+- **Next:** put the live and video links in README line 5, push, submit on Earn before 23:59 UTC.
+
 ## 2026-12-14: fixes from the judge review (42/70, "fix")
 - **Done:**
   - **Replay fix:** a placeholder key copied unedited from `.env.example` (`your_…_here`) now counts as no key, so the app falls back to replay mode. Before, every call returned 401 and the token list was empty.
